@@ -4,11 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Portofolio Naufal</title>
-<meta name="description" content="Portofolio Naufal, pengembang pemula: kumpulan tugas dan karya.">
+<meta name="description" content="Portofolio Naufal">
 <meta name="theme-color" content="#02040d">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Naufal – Portofolio">
-<meta property="og:description" content="Pengembang pemula yang gemar memadukan kode, desain, dan kreativitas.">
+<meta property="og:title" content="Portofolio Naufal">
+<meta property="og:description" content="Portofolio Naufal">
+<meta name="twitter:title" content="Portofolio Naufal">
+<meta name="twitter:description" content="Portofolio Naufal">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='68' font-family='sans-serif' font-size='58' font-weight='bold' fill='white' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
@@ -336,7 +338,7 @@ html.dmopen{overflow:hidden}
 .org{top:calc(var(--cw,300px)*.12)}
 .ttl{top:calc(var(--cw,300px)*.235)}
 @media (max-width:900px){
-.lanb{margin-top:-116px;margin-bottom:8px;position:relative;z-index:0}
+.lanb{margin-top:-112px;margin-bottom:8px;position:relative;z-index:0}
 @supports (overflow:clip){.lanb{overflow-x:clip}}
 .id{touch-action:pan-y;-webkit-perspective:900px;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;filter:none}
 .id .hold{box-shadow:0 22px 34px rgba(0,0,0,.55)}
@@ -344,6 +346,14 @@ html.dmopen{overflow:hidden}
 .hero{position:relative;z-index:1}
 .lan{height:calc(min(300px,(100vw - 40px)*.6)*1.4 + 250px)}
 }
+/* ===== Penutup tali: bulat di atas, jepitan di bawah ===== */
+.capT,.capB{pointer-events:none}
+.cp-t{fill:#1d4ed8;stroke:#cfdcff;stroke-width:1.5}
+.cp-h{fill:#0b1124;stroke:#cfdcff;stroke-width:1}
+.cp-r{fill:#1d4ed8;stroke:#cfdcff;stroke-width:1.4}
+.cp-g{fill:#0b1124;opacity:.55}
+.capT{display:none}
+@media (max-width:900px){.capT{display:block}}
 </style>
 </head>
 <body>
@@ -420,7 +430,7 @@ stops.push(function(){clearTimeout(tm)})}
 function lanyard(box,live){
 var id=box.querySelector('.id'),sv=box.querySelector('.strap'),ob=box.querySelector('.orb'),
 q=function(k){return sv.querySelector('.'+k)},
-pFill=q('rb-fill'),pRg=q('rb-rg'),pDg=q('rb-dg'),pMd=q('rb-md'),pB=q('rb-ed2'),pA=q('rb-ed'),pDw=q('rb-dw'),pF2=q('fan2'),pF1=q('fan'),kn=q('knot'),
+pFill=q('rb-fill'),pRg=q('rb-rg'),pDg=q('rb-dg'),pMd=q('rb-md'),pB=q('rb-ed2'),pA=q('rb-ed'),pDw=q('rb-dw'),pF2=q('fan2'),pF1=q('fan'),kn=q('knot'),cT=q('capT'),cB=q('capB'),
 W=box.clientWidth,H=box.clientHeight,cw=Math.min(300,W*(W<500?.6:.7));
 id.style.setProperty('--cw',cw+'px');
 var ch=id.offsetHeight||cw*1.5,n=7,seg=Math.max(28,Math.min(64,(H-ch-50)/n)),ax=W/2,ay=-14,L=ch/2,P=[],i,drag=null,t=0,raf=0,last=0,acc=0,half=(W<500?27:34)/2,cC=[],cA=0,cum=[],tot=1;
@@ -496,7 +506,15 @@ var K=7,E=[],rd='',cr='',dt='',j,u,b,ct,mx,my,p1_,p2_,t,TS=[.35,.55,.75],sg3,ux2
 for(j=0;j<K;j++){u=j/(K-1)*2-1;b=loc(u*cw*.52+(rn(j)-.5)*cw*.06,3+Math.abs(u)*6+(rn(j+4)-.5)*4);mx=(apx.x+b.x)/2;my=(apx.y+b.y)/2;ct={x:mx+(rn(j+3)-.5)*cw*.12,y:my};E.push({c:ct,b:b});rd+='M'+dp(apx.x,apx.y)+'Q'+dp(ct.x,ct.y)+' '+dp(b.x,b.y)}
 for(t=0;t<TS.length;t++)for(j=0;j<K-1;j++){if(rn(j*5+t*3)<.25)continue;p1_=qp(apx,E[j].c,E[j].b,TS[t]);p2_=qp(apx,E[j+1].c,E[j+1].b,TS[t]);mx=(p1_.x+p2_.x)/2;my=(p1_.y+p2_.y)/2;sg3=Math.hypot(p2_.x-p1_.x,p2_.y-p1_.y)*.18;ux2=apx.x-mx;uy2=apx.y-my;ul2=Math.hypot(ux2,uy2)||1;cr+='M'+dp(p1_.x,p1_.y)+'Q'+dp(mx+ux2/ul2*sg3,my+uy2/ul2*sg3)+' '+dp(p2_.x,p2_.y);if((j+t)%3===0)dt+='M'+dp(p1_.x,p1_.y)+'l0 .01'}
 pF1.setAttribute('d',rd);pF2.setAttribute('d',cr);pDw.setAttribute('d',dw+dt);
-kn.setAttribute('transform','translate('+dp(apx.x,apx.y)+') rotate('+(th*57.2958).toFixed(1)+')')}
+kn.setAttribute('transform','translate('+dp(apx.x,apx.y)+') rotate('+(th*57.2958).toFixed(1)+')')
+var hw0=hw(0),cw2=hw0*2+7,t0=Math.atan2(c[1].x-c[0].x,c[1].y-c[0].y)*-57.2958;
+cT.setAttribute('transform','translate('+dp(c[0].x,c[0].y)+') rotate('+t0.toFixed(1)+')');
+var tr=cT.querySelector('.cp-t'),th2=cT.querySelector('.cp-h');
+tr.setAttribute('x',(-cw2/2-1).toFixed(1));tr.setAttribute('width',(cw2+2).toFixed(1));tr.setAttribute('y',0);tr.setAttribute('height',24);th2.setAttribute('cy',12);
+var rr=cB.querySelector('.cp-r'),gg=cB.querySelector('.cp-g');
+rr.setAttribute('x',(-cw2/2).toFixed(1));rr.setAttribute('y',-18);rr.setAttribute('width',cw2.toFixed(1));rr.setAttribute('height',18);
+gg.setAttribute('x',(-cw2/2+3).toFixed(1));gg.setAttribute('y',-11);gg.setAttribute('width',(cw2-6).toFixed(1));gg.setAttribute('height',3);
+cB.setAttribute('transform','translate('+dp(apx.x,apx.y)+') rotate('+(th*57.2958).toFixed(1)+')')}
 buildOrb();buildKnot();
 if(!live){draw();return}
 function loop(ts){if(!last)last=ts;acc+=Math.min(ts-last,50);last=ts;while(acc>=16.67){step();acc-=16.67}draw();raf=requestAnimationFrame(loop)}
@@ -541,7 +559,7 @@ var inp=h('input');inp.type='file';inp.accept='image/*';
 var fr=h('div','frame',[img,inp,T('span','Ganti foto')]);fr.querySelector('span').className='chg';
 var card=h('div','id',[h('div','flipper',[h('div','hold front',[h('div','paper',[h('i','slot'),E('span','tag','card.tag'),E('span','org','card.org'),E('div','ttl','card.title'),fr,E('div','side','card.side'),E('div','plate','card.plate')])]),h('div','hold back',[h('div','paper bk',[h('i','slot'),E('div','ttl','card.btitle'),h('div','bl',[E('div','bln','card.b1'),E('div','bln','card.b2'),E('div','bln','card.b3')]),h('i','bc')])])])]);
 var lan=h('div','lan',[card]);
-lan.insertAdjacentHTML('afterbegin','<svg class="orb" aria-hidden="true"><circle class="wb-hub"/><path class="wb-sp"/><path class="wb-rg"/><path class="wb-fr"/><path class="wb-dw"/></svg><svg class="strap" aria-hidden="true"><path class="rb-fill"/><path class="rb-rg"/><path class="rb-dg"/><path class="rb-md"/><path class="rb-ed2"/><path class="rb-ed"/><path class="rb-dw"/><path class="fan2"/><path class="fan"/><g class="knot"><circle class="kn-bg" r="17"/><path class="kn-rg"/><path class="kn-sp"/><circle class="kn-c" r="3.4"/></g></svg>');
+lan.insertAdjacentHTML('afterbegin','<svg class="orb" aria-hidden="true"><circle class="wb-hub"/><path class="wb-sp"/><path class="wb-rg"/><path class="wb-fr"/><path class="wb-dw"/></svg><svg class="strap" aria-hidden="true"><path class="rb-fill"/><path class="rb-rg"/><path class="rb-dg"/><path class="rb-md"/><path class="rb-ed2"/><path class="rb-ed"/><path class="rb-dw"/><path class="fan2"/><path class="fan"/><g class="knot"><circle class="kn-bg" r="17"/><path class="kn-rg"/><path class="kn-sp"/><circle class="kn-c" r="3.4"/></g><g class="capT"><rect class="cp-t" rx="7"/><circle class="cp-h" r="3.4"/></g><g class="capB"><rect class="cp-r" rx="4"/><rect class="cp-g" rx="1.5"/></g></svg>');
 var mob=innerWidth<=900;
 var hero=h('section','hero wrap',mob?[left]:[left,lan]);hero.id='home';
 var sk=h('div','',[picEl()]);
